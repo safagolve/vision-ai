@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\Pc\\\\Desktop\\\\project\" -Depth 1 | Where-Object { $_.PSIsContainer } | Select-Object Name, FullName)",
+      "PowerShell(powershell.exe -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\Pc\\\\Desktop\\\\project\\\\setup_autostart.ps1\")",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\Pc\\\\Desktop\\\\project\" -Recurse -Depth 3 | Where-Object { !$_.FullName.Contains\\(\"node_modules\"\\) -and !$_.FullName.Contains\\(\"venv\"\\) -and !$_.FullName.Contains\\(\"__pycache__\"\\) } | Select-Object FullName, PSIsContainer | Sort-Object PSIsContainer -Descending | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\Pc\\\\Desktop\\\\project\\\\frontend\\\\src\" -Recurse | Where-Object { !$_.PSIsContainer } | Select-Object Name, @{N='Lines';E={\\(Get-Content $_.FullName\\).Count}}, FullName | Sort-Object Lines -Descending)",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\Pc\\\\Desktop\\\\project\\\\backend\" -Recurse | Where-Object { !$_.PSIsContainer -and $_.Extension -eq \".py\" } | Select-Object Name, @{N='Lines';E={\\(Get-Content $_.FullName\\).Count}}, FullName | Sort-Object Lines -Descending)",
+      "PowerShell(@\\(\"main.py\",\"routers/study.py\",\"routers/career.py\",\"ml_engine/recommender.py\",\"ml_engine/model_training.py\",\"ml_engine/data_preprocessing.py\"\\) | ForEach-Object { $p = \"c:\\\\Users\\\\Pc\\\\Desktop\\\\project\\\\backend\\\\$_\"; if \\(Test-Path $p\\) { [PSCustomObject]@{File=$_; Lines=\\(Get-Content $p\\).Count} } })",
+      "PowerShell(@\\(\"App.tsx\",\"main.tsx\",\"StudyContext.tsx\",\"AnimalIcons.tsx\",\"index.css\",\"pages/Dashboard.tsx\",\"pages/StudyModule.tsx\",\"pages/CareerAdvisor.tsx\"\\) | ForEach-Object { $p = \"c:\\\\Users\\\\Pc\\\\Desktop\\\\project\\\\frontend\\\\src\\\\$_\"; if \\(Test-Path $p\\) { [PSCustomObject]@{File=$_; Lines=\\(Get-Content $p\\).Count} } })",
+      "Read(//mnt/c/Users/Pc/Desktop/project/**)",
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -Command \"Set-Location 'c:\\\\Users\\\\Pc\\\\Desktop\\\\project\\\\frontend'; & node_modules\\\\.bin\\\\tsc.cmd --noEmit 2>&1 | Select-Object -First 60\")"
+    ]
+  }
+}

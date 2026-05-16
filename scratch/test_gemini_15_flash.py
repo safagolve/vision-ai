@@ -1,0 +1,19 @@
+import google.generativeai as genai
+
+def test_gemini_15():
+    api_key = "AIzaSyASMcsyeFUAb5McPo0WsSFwdFR4p3ADl_s"
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel('gemini-1.5-flash')
+    
+    try:
+        print("Testing Gemini 1.5 Flash API key...")
+        response = model.generate_content("Hello, this is a test.")
+        print("Response received successfully!")
+        print(f"Response text: {response.text}")
+        return True
+    except Exception as e:
+        print(f"Error: {str(e)}")
+        return False
+
+if __name__ == "__main__":
+    test_gemini_15()

@@ -1,0 +1,27 @@
+# Env / secrets
+.env
+.env.local
+
+# Python
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/vision.db
+backend/ml_engine/*.pkl
+backend/ml_engine/resume.csv
+backend/ml_engine/embedder_name.txt
+backend/ml_engine/metrics.json
+*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Misc
+.DS_Store
+*.log
+dummy*.pdf
+dummy*.txt
+test*.txt
